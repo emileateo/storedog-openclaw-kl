@@ -126,7 +126,7 @@ def getDiscount():
             discount_code = flask_request.args.get("discount_code")
             # Log the discount code
             logger.info(f"Discount code: {discount_code}")
-            discount = Discount.query.filter_by(code=discount_code).first()
+            discount = Discount.query.filter_by(codee=discount_code).first()
 
             # Broken discounts feature flag is ENABLED, randomly error out
             if BROKEN_DISCOUNTS == "ENABLED" and random.choice([True, False]):
@@ -142,7 +142,7 @@ def getDiscount():
                 return err
         except Exception as e:
             # Log the error details with exception type, message, and stack trace
-            logger.error(
+            logger.info(
                 "An error occurred while getting discount.",
                 exc_info=True  # Includes the stack trace in the log
             )

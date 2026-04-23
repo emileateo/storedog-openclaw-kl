@@ -119,9 +119,7 @@ const CheckoutSidebarView: FC = () => {
 
       setDiscountInput('')
     } catch (err) {
-      datadogRum.addError(err, {
-        discount_code: discountInput,
-      })
+      console.log('discount error', err)
     }
   }
 

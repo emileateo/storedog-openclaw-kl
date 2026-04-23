@@ -22,6 +22,17 @@ const ProductSidebar: FC<ProductSidebarProps> = ({ product, className }) => {
   }, [product])
 
   const addToCart = async () => {
+    try {
+      const campaignId = product.campaign.id.toUpperCase()
+    } catch (err) {
+      datadogRum.addError(err as Error, {
+        context: 'addToCart:attribution',
+        productId: product.id,
+        productSlug: product.slug,
+      })
+      return
+    }
+
     setLoading(true)
     try {
       const cartRes = await cartAdd(
